@@ -1,0 +1,17 @@
+
+--- prefixes.py ---
+Affine prefix and independent-set comparisons: 1920.
+Exact examples with odd progressions or complete trees: 228.
+
+--- distances.py ---
+Verified 6096 weighted counts and 348 strict one-step deficits.
+
+--- tree_weights.py ---
+Internal weight sums verified for 1, 4 and 14 ordered trees.
+Entropy, chain and root bounds verified by rational arithmetic.
+
+--- triplets.py ---
+Cyclic link graphs counted (including nonprogressions): 1203.
+Exact minimum-size counts checked by inclusion-exclusion: 3.
+
+All four finite checks passed. The proofs are in the paper.

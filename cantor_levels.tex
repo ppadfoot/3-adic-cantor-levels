@@ -1,0 +1,1026 @@
+% Standalone preprint source. Compile with pdfLaTeX, at least twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=29mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage{microtype,xcolor,fancyhdr,placeins}
+\definecolor{navy}{HTML}{16374C}
+\definecolor{accent}{HTML}{08625B}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=accent,urlcolor=accent,
+  pdftitle={Finite levels of the generalized 3-adic exceptional set: exact dimensions and forbidden distances},
+  pdfkeywords={3-adic Cantor set, generalized nesting constant, Abram and Lagarias, distance graphs, forbidden distances, independent sets, Hausdorff dimension, hard-core model},pdfauthor={Timofei Iuzhakov},
+  pdfsubject={A finite-level dimension formula and sharp extremal pressure bounds for integer distance graphs}]{hyperref}
+\urlstyle{same}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape\color{navy}Finite levels of the generalized exceptional set}
+\fancyhead[R]{\footnotesize\color{navy}T. Iuzhakov}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\linespread{1.045}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.2em}
+\setlength{\textfloatsep}{13pt plus 3pt minus 3pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\floatpagefraction}{.74}
+\clubpenalty=7000 \widowpenalty=7000 \displaywidowpenalty=5000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\PP}{\dim_{\mathrm P}}
+\newcommand{\AAss}{\dim_{\mathrm A}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\logt}{\log_3}
+\newcommand{\F}{\mathbb F}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\binent}{H_2}
+\newcommand{\ex}{\mathrm e}
+\begin{document}
+\begin{center}
+  {\large\scshape\color{accent}Timofei Iuzhakov\par}
+  \vspace{13pt}
+  {\LARGE\bfseries\color{navy}Finite levels of the generalized\\[3pt]
+   3-adic exceptional set\par}
+  \vspace{8pt}
+  {\large Exact dimensions and forbidden distances\par}
+  \vspace{12pt}
+  {\small Version 1.0.0 \quad $\cdot$ \quad 19 December 2026\par}
+\end{center}
+\thispagestyle{plain}
+\begin{abstract}
+Let $V_J$ consist of ternary Cantor integers in $\Z_3$ admitting
+$J$ distinct positive integer multipliers, including $1$, all
+congruent to $1$ modulo $3$, whose products again omit the digit $2$.
+We prove that the Hausdorff and packing dimensions of $V_J$ are
+$\log_3 x_J$, where $x_J>\sqrt2$ solves $x_J^2=2+x_J^{3-2J}$.
+The excess over the limiting dimension is asymptotic to
+$2^{-J-1/2}/\log 3$.
+
+The proof combines a bound on branching in a tree of ternary
+prefixes with an extremal theorem for integer distance graphs.
+At every positive activity the hard-core pressure for $k$ forbidden
+distances is largest at the first $k$ odd numbers and smallest at
+the first $k$ positive integers, up to dilation. Both extrema have
+uniform gaps from all other configurations at fixed $k$ and activity.
+A bipartite form of the upper bound also gives an asymptotic count
+of sum-free triplets of subsets of a prime cyclic group with fixed
+smallest size.
+\end{abstract}
+
+\section{Finite levels and sharp growth rates}\label{intro}
+Write
+\[
+  \Sigma=\left\{\sum_{i\ge0}e_i3^i:e_i\in\{0,1\}\right\}\subset\Z_3,
+  \qquad
+  \calC(M_1,\ldots,M_J)=\{x\in\Z_3:M_i x\in\Sigma\ (1\le i\le J)\}.
+\]
+We use the usual $3$-adic metric and natural logarithms except
+where a base is indicated. In the generalized exceptional set of
+Abram and Lagarias~\cite[Definition~1.5]{AL}, one replaces powers
+of two by arbitrary positive integer multipliers prime to three.
+To count the multiplier $1$ explicitly, let
+\begin{equation}\label{vj}
+ V_J=\bigcup_{\substack{1=M_1<\cdots<M_J\\M_i\equiv1\bmod3}}
+                      \calC(M_1,\ldots,M_J),
+ \qquad J\ge1 .
+\end{equation}
+Thus $V_1=\Sigma$. For nonzero $x\in\Sigma$ the congruence is
+necessary for any unit multiplier sending $x$ into $\Sigma$, by
+the first nonzero digit. In the published version of~\cite{AL},
+the display before (1.14) uses $J=k+1$ and the union following
+it uses $J=k$. We use~\eqref{vj} throughout.
+
+\begin{theorem}[Finite generalized levels]\label{main}
+For every $J\ge2$ let $x_J$ be the unique root greater than
+$\sqrt2$ of
+\begin{equation}\label{root}
+                    x_J^2=2+x_J^{3-2J}.
+\end{equation}
+Then
+\begin{equation}\label{level}
+ \HH V_J=\PP V_J=\max_{(M_i)}\AAss\calC(M_1,\ldots,M_J)=\logt x_J ,
+\end{equation}
+where the maximum is over the tuples in~\eqref{vj}. One attaining
+tuple consists of $1$ and the $J-1$ multipliers
+\begin{equation}\label{odd}
+                 1+3^d,\qquad d=1,3,\ldots,2J-3 .
+\end{equation}
+With $d_*=\tfrac12\logt2$ one has
+\begin{equation}\label{excess}
+                 \HH V_J-d_*\sim\frac{2^{-J-1/2}}{\log3}
+                   \qquad(J\to\infty).
+\end{equation}
+\end{theorem}
+
+For example, the root for $J=2$ is the golden ratio. At $J=3$
+the multipliers $1,4,28$ attain the maximum. At $J=4$ the root
+solves $x^2(x-1)=1$ and two different tree shapes attain the same
+bound. For $J\ge5$ we give a necessary condition on the complete
+pattern of pairwise $3$-adic distances of any maximizing tuple.
+
+The generalized nesting constant of~\cite[(1.14)]{AL} is the limit
+of the Hausdorff dimensions in~\eqref{level}. Abram and Lagarias
+gave a lower bound $d_*$ and recorded Bolshakov's construction for
+the infinite intersection~\cite[Theorems~6.2 and 6.3]{AL}.
+Abram, Bolshakov and Lagarias~\cite[Theorem~2.6, arXiv numbering]{ABL} obtained the
+sharp two-multiplier bound. For its Assouad extension to units see
+\cite[\S16]{TI}. The author's earlier
+preprint~\cite[\S15]{TI} proves the limiting value $d_*$ for both
+dimensions, the same value for the infinite-visit set, and an
+$O(1/\log\log J)$ upper bound for the excess. Here we compute
+every finite level. The proof of~\eqref{level} is independent of
+the earlier limiting argument.
+
+\subsection{Integer distance graphs}
+Given $k$ positive integers forming a set $D$ of cardinality $k$,
+join $i,j$ in $[0,n)\cap\Z$ when $|i-j|\in D$. Write $R=\max D$.
+An independent set has no pair at a forbidden distance. With
+activity $w>0$ define its partition function and pressure by
+\[
+ Z_D(n,w)=\sum_{A\ {\rm independent}} w^{|A|},\qquad
+ h_D(w)=\lim_{n\to\infty}\frac1n\log Z_D(n,w).
+\]
+The limit exists by submultiplicativity, since deleting the edges
+across a cut only increases the sum. Write $I_D(n)=Z_D(n,1)$.
+Define $r_k(w)>1$ and $s_k(w)>\sqrt{1+w}$ by
+\begin{equation}\label{rates}
+ r_k^k(r_k-1)=w,\qquad s_k^2=1+w+w s_k^{1-2k}.
+\end{equation}
+Each root is unique by monotonicity. In particular $s_k(1)=x_{k+1}$.
+
+\begin{theorem}[Extremal pressure]\label{graph}
+For every $k\ge1$, $|D|=k$, $w>0$ and $n\ge1$,
+\begin{equation}\label{finite}
+             r_k(w)^n\le Z_D(n,w)\le (1+w)^R s_k(w)^n.
+\end{equation}
+The equality cases for the \emph{limiting pressure} are
+\begin{align}
+ h_D(w)=\log r_k(w)&\ \Longleftrightarrow\
+                   D=a\{1,2,\ldots,k\},\label{min}\\
+ h_D(w)=\log s_k(w)&\ \Longleftrightarrow\
+                   D=a\{1,3,\ldots,2k-1\},\label{max}
+\end{align}
+with $a$ a positive integer. At fixed $k,w$ the pressure outside
+each indicated family stays a positive distance from the
+corresponding endpoint, uniformly in $R$.
+\end{theorem}
+
+The graph above is also called a Toeplitz graph or a path-scheme.
+Kitaev~\cite[Theorem~2]{K} gives generating functions covering both
+undilated families at $w=1$. See also Cheon et al.~\cite[\S2]{C}
+for Toeplitz graphs. The minimum pressure value follows already
+from the coefficient bound of Song, Staton and Wei~\cite[Theorem~7(i)]{SSW}.
+Indeed the graph is $k$-degenerate in the natural order, and
+$\binom{n-k(l-1)}l$ counts the $l$-sets with successive gaps at
+least $k+1$ (zero when there is insufficient room). The greedy
+algorithm gives an independent set of size at least
+$\lceil n/(k+1)\rceil$, so the bound covers every nonzero
+coefficient of the comparison polynomial. We give a direct
+entropy proof that also detects a strict gap in~\eqref{min}.
+For the upper bound we use Zhao's double cover~\cite{Z} and
+a weighted count that uses the order of the offsets.
+
+\subsection{Outline}
+An input digit with two possible continuations can preclude a
+later branch. The relevant delays are the valuations
+$v_3(M_i-M_l)$, which are the splitting depths in a tree.
+If all $J-1$ splits have distinct depths, the upper half of
+Theorem~\ref{graph} gives the required exponent. If depths repeat,
+that bound loses information. We instead charge the occurrence of
+two different output digits to internal nodes of the tree, with
+weights that telescope separately in every digit column.
+
+Sections~\ref{upper} and~\ref{lower} prove Theorem~\ref{graph}.
+Sections~\ref{digits}--\ref{finish} prove Theorem~\ref{main}.
+Section~\ref{triplets} uses the uniform upper gap to count
+sum-free triplets. It can be read directly after Section~\ref{upper}.
+
+\section{An ordered bound for bipartite graphs}\label{upper}
+Let $S=\{s_1<\cdots<s_m\}\subset\Z$, $m\ge2$, and write
+$B=s_m-s_1$. There are left vertices $0,\ldots,n-1$. Each right
+vertex is a distinct integer $y$ with neighborhood $y+S$ contained
+in the left interval. Any subfamily of these translates is allowed.
+Write $Z$ for the sum of $w^{|A|}$ over independent sets in this
+bipartite graph, counting vertices on both sides. Let
+$\lambda=\lambda_m(w)>1+w$ be defined by
+\begin{equation}\label{lambda}
+             (\lambda-1-w)^2\lambda^{m-1}=w^2 .
+\end{equation}
+
+\begin{proposition}\label{bip}
+One has $Z\le\lambda^n$. If every translate contained in the
+left interval occurs and $S$ is not an arithmetic progression,
+then for some $\epsilon=\epsilon(m,w)>0$,
+\begin{equation}\label{strict}
+          Z\le\lambda^n(1-\epsilon)^{(n-2B)_+}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Put $P_0=1$, $P_{j+1}=\lambda P_j-w$, $a_0=1$, and
+$a_j=P_j/P_{j-1}$ for $1\le j\le m$. We have
+\[
+ P_j=\frac{w+(\lambda-1-w)\lambda^j}{\lambda-1},
+ \qquad 1=a_0<a_1<\cdots<a_m=1+w .
+\]
+Indeed $a_1=\lambda-w>1$, $P_j$ increases strictly and $a_{j+1}=\lambda-w/P_j$
+increases with it, and $P_m=(1+w)P_{m-1}$ by~\eqref{lambda}.
+
+Read the left bits in order. A right vertex is active if all its
+already read neighbors are zero. Give it factor $a_j$ if active
+with $j$ neighbors read, and factor one if inactive. Give each
+left prefix weight $W$ equal to the product of the right factors
+times $w$ to the number of left ones read. At the start the
+weight is one. At the end the sum of weights is $Z$, since each
+active right vertex can be selected independently.
+
+At the next left site, each index $j=0,\ldots,m-1$ occurs at most
+once among the active right neighbors. Indeed the current site
+would have to be $y+s_{j+1}$. Let $A$ be the set of positive
+indices that occur. The sum of the two successor weights divided
+by the current weight is bounded by
+\begin{equation}\label{ratio}
+         \frac{w+(\lambda-w)\prod_{j\in A}a_{j+1}}
+              {\prod_{j\in A}a_j}\ \le\ \lambda .
+\end{equation}
+The first term comes from reading a one. In the zero term we
+allow the index zero whether or not present, using $a_1=\lambda-w$.
+
+To prove the inequality write
+$G(A)=\lambda\prod_{j\in A}a_j-(\lambda-w)\prod_{j\in A}a_{j+1}$.
+For initial segments of $\{1,\ldots,m-1\}$, including the empty
+segment, $G(A)=w$ by the recurrence for $P_j$. On adjoining a
+new largest index $j$,
+\[
+ G(A\cup\{j\})=a_{j+1}G(A)
+          -\lambda(a_{j+1}-a_j)\prod_{i\in A}a_i.
+\]
+If $G(A)\ge w$, the right side is at least the value for the full
+preceding segment because $\prod_{i\in A}a_i\le P_{j-1}$.
+The inequality is strict if any earlier index is missing.
+This proves~\eqref{ratio}, with equality in its second inequality
+exactly for initial segments. Summing over prefixes proves the
+first assertion.
+
+Now take all translates, and consider a site $u$ with
+$B\le u<n-B$. For index $j$ the set of offsets back to previously
+read neighbors of the corresponding right vertex is
+\[
+           T_j=\{s_{j+1}-s_i:1\le i\le j\}.
+\]
+If $T_{m-2}\subseteq T_{m-1}$, adding $s_m-s_{m-1}$ sends each
+of $s_1,\ldots,s_{m-2}$ into $S$, and sends $s_{m-1}$ to $s_m$.
+The resulting $m-1$ distinct elements must be $s_2,\ldots,s_m$
+in that order. Hence $S$ is an arithmetic progression.
+
+Otherwise choose $t\in T_{m-2}\setminus T_{m-1}$. A one at $u-t$
+and zeros at $u-T_{m-1}$ make index $m-2$ inactive and $m-1$
+active. Thus $A$ is not an initial segment. The ratio in
+\eqref{ratio} is then at most $\lambda-\delta$, where
+$\delta>0$ depends only on $m,w$ by finiteness. Here $m\ge3$.
+
+Normalize the prefix weights at time $u$ to a probability measure.
+Every binary prefix has positive weight. Changing a single bit
+from zero to one multiplies its weight by a number in
+$[w/(1+w)^m,w]$, since at most $m$ right factors change, each
+from $a_j$ to one. Conditional on all other bits, either bit value
+therefore has probability at least
+\[
+       \theta=\frac{\min\{1,w/(1+w)^m\}}{1+w}>0.
+\]
+The same bound holds given any subset of the other bits, by averaging.
+The specified pattern on $m$ sites has probability at least
+$\theta^m$. At each interior step the total weight thus grows by
+a factor at most $\lambda-\delta\theta^m$, with no independence
+assumption between steps. This proves~\eqref{strict} with
+$\epsilon=\delta\theta^m/\lambda$.
+\end{proof}
+
+
+\subsection{The upper endpoint of Theorem~\ref{graph}}
+For a graph $G$ write $Z_G(w)$ for its independence polynomial.
+The bipartite double cover $\widetilde G$ has two copies of each
+vertex, with edges crossing between the copies for each original
+adjacency. Zhao's inequality~\cite[(2.1)]{Z} gives
+\[
+                        Z_G(w)^2\le Z_{\widetilde G}(w).
+\]
+For completeness, given two independent sets $A,B$, keep both
+copies of their common vertices. Each connected component induced
+on $A\triangle B$ has a proper two-coloring by membership.
+Place the entire component on the side specified by the color
+of its least vertex in a fixed order. The result is independent,
+and the two-coloring is recoverable from that one color. This
+injection preserves the total number of selected vertices.
+
+Apply this to the distance graph, with $S=D\cup(-D)$, $m=2k$ and
+$B=2R$. Remove right vertices whose translates are incomplete.
+There are at most $2R$, each costing at most $1+w$. All complete
+translates remain, since $S$ straddles zero. By
+Proposition~\ref{bip} and $\lambda_{2k}(w)=s_k(w)^2$,
+\[
+                 Z_D(n,w)^2\le (1+w)^{2R}\lambda_{2k}(w)^n .
+\]
+Unless $S$ is an arithmetic progression, the right side acquires
+an extra factor $(1-\epsilon)^{(n-4R)_+}$. A symmetric arithmetic
+progression of $2k$ integers avoiding zero has the form
+$\{\pm a,\pm3a,\ldots,\pm(2k-1)a\}$ with $a$ integral, by its
+central gap. This proves the upper inequality and the necessity
+and uniformity in~\eqref{max}.
+
+Dilation of $D$ by $a$ preserves pressure since the $a$ residue
+classes carry independent copies of the original problem, with
+lengths differing by at most one. For the first $k$ odd distances
+it suffices to check gaps between consecutive ones. Any forbidden
+sum of gaps contains an odd summand at most $2k-1$. The allowed
+positive gaps are the even numbers and the odd numbers from
+$2k+1$ onwards. In the generating function for nonempty words,
+the first one has weight $wz$, the initial and final zero runs
+contribute $(1-z)^{-2}$ together, and each further one contributes
+\[
+                    w\frac{z^2+z^{2k+1}}{1-z^2}.
+\]
+Thus $\sum_{n\ge0} Z_D(n,w)z^n$ has radius of convergence the
+positive $z<1$ where this last expression equals one, by summing
+a geometric series of nonnegative terms. This is $1/s_k(w)$.
+It gives sufficiency in~\eqref{max}.
+
+\section{A strict lower bound from repeated exclusions}\label{lower}
+Let $r=r_k(w)$, $q=r^{-1}$ and $p=wr^{-k-1}$, so $p+q=1$.
+For $d>0$ put $\nu_d=|D\cap(D+d)|$. With empty maxima taken as
+zero, set
+\[
+  \eta_D=\sum_{b\in D}
+        \max_{\substack{d\ge1,\ d\notin D\\ b+d\in D}}
+                       p^2q^{2k-\nu_d}.
+\]
+We prove the finite improvement
+\begin{equation}\label{lowerfinite}
+  \log Z_D(n,w)\ge \big[n+(n-R)_+\eta_D\big]\log r .
+\end{equation}
+
+Generate an independent set from left to right with independent
+coins of success probability $p$. At a position not excluded
+by a previous selection, select on success. Skip excluded
+positions. Let $F$ be the number of free positions and $U$
+the number selected. Then $\E U=p\E F$. The entropy of the
+random set is $\binent(p)\E F$ by the chain rule, where
+$\binent(p)=-p\log p-(1-p)\log(1-p)$ with $0\log0=0$.
+Comparison with the distribution proportional to $w^U$, by
+nonnegativity of relative entropy, gives
+\[
+ \log Z_D(n,w)\ge(\binent(p)+p\log w)\E F
+                       =(1+kp)(\log r)\E F .
+\]
+For each selection $i$ list all $k$ exclusions $i+b$, $b\in D$,
+even beyond the interval. Keep only the first exclusion at each
+position inside the interval. Exactly $n-F$ entries remain. Thus
+the number $Y$ discarded satisfies
+\[
+                 Y=kU-(n-F),\qquad (1+kp)\E F=n+\E Y .
+\]
+For each $b$ with a nonempty maximum fix a maximizing $d$. For
+$R\le u<n$ the entry $u+b$ from $u$ is discarded if both $u$
+and $u-d$ are selected, since
+$u+b=(u-d)+(b+d)$. It suffices that both coins succeed and
+that every coin in
+\[
+           ((u-D)\cup(u-d-D))\cap[0,n)
+\]
+fails. Neither prescribed success is among these at most
+$2k-\nu_d$ positions since $d\notin D$. Hence the probability
+is at least $p^2q^{2k-\nu_d}$. Different pairs $(u,b)$ refer to
+different entries even when their destinations coincide. Summing
+proves~\eqref{lowerfinite}.
+
+If $\eta_D>0$ it is at least $p^2q^{2k}$, giving a uniform gap.
+Otherwise $D$ is closed under positive differences. Repeatedly
+subtracting its minimum $a$ gives exactly $D=a\{1,\ldots,k\}$.
+For $a=1$ the allowed gaps are the integers from $k+1$ onwards,
+so the equation for the generating function is
+$wz^{k+1}/(1-z)=1$, giving $z=1/r$. Dilation handles all $a$.
+This completes the proof of Theorem~\ref{graph}.
+
+\section{From multipliers to forbidden distances}\label{digits}
+For $L\ge1$ put $\Sigma_L=\Sigma\bmod 3^L$. Fix distinct
+$M_1,\ldots,M_J$ in $1+3\Z_3$ and allow shifts $t_i\in\Z_3$.
+Let $N_L$ count the residues $X\bmod 3^L$ satisfying
+\begin{equation}\label{system}
+             M_i X+t_i\bmod 3^L\in\Sigma_L\qquad(1\le i\le J).
+\end{equation}
+Input digits are read from low to high. They may take any value
+in $\{0,1,2\}$ before imposing the constraints.
+Set
+\[
+           D=\{v_3(M_i-M_l):i<l\},\qquad R=\max D .
+\]
+The following bound is uniform over the shifts.
+\begin{theorem}\label{uniform}
+For $J\ge2$,
+\[
+                   N_L\le 2^R x_J^L .
+\]
+\end{theorem}
+
+\subsection{Digits at a branch}
+Keep just the input prefixes having a completion to a solution.
+Given a prefix before position $j$, the digit of each output at
+$j$ is $X_j$ plus a known residue modulo three. Thus there are
+at most two choices of $X_j$. If two occur, all output digits
+at $j$ coincide for each choice. Indeed, the translates of
+$\{0,1\}$ in $\Z/3\Z$ admitting both choices must all be the
+same.
+
+Write $Y_{i,k}$ for the digit of output $i$ at $k$. The differences
+$Y_{i,k}-Y_{l,k}$ are the balanced digits of
+$(M_i-M_l)X+t_i-t_l$ modulo $3^L$. These digits are unique since
+$-1,0,1$ are distinct modulo three and one can divide successively
+by three after subtracting the low digit. For $d=v_3(M_i-M_l)$
+the difference in column $j+d<L$ is determined by $X_0,\ldots,X_j$.
+For fixed past it varies injectively with $X_j$. Indeed, modulo
+three the change in that balanced digit equals
+\begin{equation}\label{change}
+        \frac{M_i-M_l}{3^d}\,(X'_j-X_j)\pmod 3 ,
+\end{equation}
+because the lower balanced digits do not change. If the valuation
+is greater than $d$, even the difference in column $j+d$ is fixed
+by the past before $j$.
+
+\begin{lemma}\label{coding}
+For every system~\eqref{system}, $N_L\le I_D(L)$.
+\end{lemma}
+\begin{proof}
+At a branch in position $j$, for each $d\in D$ with $j+d<L$
+choose a witnessing pair. In at least one of the two subtrees
+their output digits in column $j+d$ are unequal, by~\eqref{change}.
+No branch is possible anywhere in that subtree in position $j+d$.
+
+For a set $A$ of positions still allowed to branch write $I(A)$
+for the number of independent subsets in the graph on $A$ with
+distances $D$. Induct on $|A|$, with at most one word for
+$A=\varnothing$. Forced digits before or at $\min A$ can be
+passed over, deleting positions as necessary. At a branch
+$j=\min A$, put $A'=A\setminus\{j\}$. In the two subtrees one
+can delete sets $S_0,S_1$ from $A'$ whose union covers the
+neighbors of $j$ in $A'$. The sum of the two inductive bounds is
+\[
+ I(A'\setminus S_0)+I(A'\setminus S_1)
+       \le I(A')+I(A'\setminus(S_0\cup S_1))\le I(A).
+\]
+The first inequality holds for the indicators of each independent
+subset separately. The second partitions independent sets according
+to membership of $j$. Start with $A=[0,L)\cap\Z$.
+\end{proof}
+
+\subsection{The multiplier tree}
+Group the multipliers by common low digits and suppress all vertices
+with just one child. Leaves are the $J$ distinct multipliers.
+Each internal vertex $v$ carries the first digit position $d_v$
+where its children differ, equivalently $v_3(M_i-M_l)$ for any
+pair from different children. The $d_v$ increase strictly along
+each path and their set is $D$.
+
+If there is a vertex with three children, take representatives from
+the three children and put $d=d_v$. At any branch $j$ with
+$j+d<L$ the three outputs cannot all agree in column $j+d$ under
+either continuation. Otherwise switching $X_j$ to the other choice
+would produce three pairwise distinct digits by~\eqref{change},
+contradicting membership in $\Sigma_L$. So along each path no
+two branch positions differ by $d$. Splitting into residue classes
+modulo $d$ bounds their number by $(L+d)/2$. The binary input tree
+has at most $2^{(L+d)/2}$ leaves, which suffices for
+Theorem~\ref{uniform}.
+
+We may now assume the multiplier tree is binary. If all $J-1$
+internal depths are different, Lemma~\ref{coding} and
+\eqref{finite} give $N_L\le2^R s_{J-1}(1)^L=2^R x_J^L$.
+In particular this handles a \emph{comb}, a tree in which every
+internal vertex has at least one leaf child. For other shapes
+the number of distinct depths may be smaller. We next obtain a
+bound that counts the splitting nodes even when their depths agree.
+
+\section{Entropy at repeated depths}\label{entropy}
+Assume the multiplier tree is binary and $N_L>0$. Take the uniform
+distribution on its $N_L$ admissible inputs in~\eqref{system}.
+Let $F_j$ denote the event that the past before $j$ admits two
+continuations at $j$, and $q_j\le1/2$ the smaller of the two
+conditional probabilities, taken as zero at a forced digit. The
+chain rule gives
+\begin{equation}\label{entropyid}
+                \log N_L=\sum_{j=0}^{L-1}\E\binent(q_j).
+\end{equation}
+
+Give the root weight one, leaves weight zero and other vertices
+nonnegative weights $c_v$ such that $c_v\ge c_l+c_r$ for the
+children $l,r$ of $v$. Define
+\begin{equation}\label{cost}
+ C(q)=\sum_{v\ {\rm internal}}
+       \min\{c_v q,\ c_v-\max(c_l,c_r)\}.
+\end{equation}
+
+\begin{lemma}\label{ledger}
+For any such weights,
+\begin{equation}\label{bound}
+       \log N_L\le L\max_{0\le q\le 1/2}
+                         \frac{\binent(q)}{1+C(q)}+R\log2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Color leaf $i$ in column $k$ by $Y_{i,k}$. Let $P_v(k)$ indicate
+that both colors occur under $v$. For an internal vertex put
+\[
+        \Delta_v(k)=c_vP_v(k)-c_lP_l(k)-c_rP_r(k).
+\]
+Each term is nonnegative by the weight condition. Summing over
+vertices telescopes to $P_{\rm root}(k)\le1-\one_{F_k}$.
+This bound applies separately in each column.
+
+Now fix the past before $j$ for which $F_j$ occurs, and put
+$k=j+d_v<L$. Within either child all color differences in column
+$k$ are fixed by the past, since the valuations exceed $d_v$.
+A child containing both colors has its absolute colors determined
+by these differences. Both children cannot have both colors,
+since a cross difference would then determine $X_j$
+by~\eqref{change}. If one child has both colors, $\Delta_v(k)$
+is at least $c_v-\max(c_l,c_r)$. If both are monochromatic, at
+most one choice of $X_j$ can make the parent monochromatic.
+The conditional expectation of $\Delta_v(k)$ is then at least
+$c_v q_j$. This proves the lower bound in~\eqref{cost} in either
+case. It is zero at a forced digit.
+
+Sum over $0\le j<L-R$ and over $v$. For fixed $v,k$ the term
+$\Delta_v(k)$ is used at most once, even if several vertices have
+the same depth. Hence
+\[
+           \sum_{0\le j<L-R}\E\big[\one_{F_j}+C(q_j)\big]\le L .
+\]
+When a digit is forced both its entropy and its cost vanish.
+Use the maximum in~\eqref{bound} for the other digits and bound
+the remaining at most $R$ terms in~\eqref{entropyid} by $\log2$
+each.
+\end{proof}
+
+
+\subsection{Selecting a subtree}
+If we discard multipliers, we may apply the bound to the larger
+solution set for the remaining rows. Their tree is obtained by
+pruning and suppressing vertices with a single child. Its largest
+depth is at most $R$.
+
+For example, if the tree contains a complete binary subtree of
+height $h$ after pruning, divide the weight equally at every
+level, assigning zero to leaves. The cost is $hq$. For
+$\rho>1$ defined by $\rho^h(\rho-1)=1$,
+\[
+           \binent(q)\le(1+hq)\log\rho
+\]
+by comparison with probabilities $\rho^{-1},\rho^{-h-1}$.
+The rate is attained for the $2^h$ multipliers
+$1+\sum_{j=1}^h e_j3^j$, $e_j\in\{0,1\}$, with zero shifts.
+Indeed every word with successive ones at least $h+1$ apart
+works, and Section~\ref{lower} gives rate $\rho$.
+
+For a tree other than a comb, follow the chain of single internal
+children to the first vertex having two internal children.
+Let $m$ be its number of descendant leaves, so $m\ge4$.
+There are $t=J-m$ ancestors on the chain. We show that when
+$m\ge6$ the exponent in~\eqref{bound}, after pruning, is at most
+$\log\sqrt2$. For $m=4,5$ we will need the chain as well.
+
+\begin{lemma}\label{six}
+If $m\ge6$, then $N_L\le2^R(\sqrt2)^L$.
+\end{lemma}
+\begin{proof}
+Retain six leaves at this vertex with split $2+4$ or $3+3$,
+discarding the ancestors and all their side leaves. At each
+internal node give the larger subtree $3/5$ of its weight
+and the other $2/5$, breaking ties arbitrarily and replacing
+leaf weights by zero. The sum $A$ of the internal weights
+is at least
+\[
+  \min\left\{1+\tfrac35(1+\tfrac35+(\tfrac35)^2)+\tfrac25,\
+                    1+1+\tfrac35\right\}=\frac{322}{125}.
+\]
+Indeed a four-leaf subtree normalized at its root has sum two
+for a balanced split and $1+3/5+(3/5)^2$ for a comb.
+A three-leaf subtree gives $1+3/5$.
+Thus $C(q)\ge A\min(q,2/5)$.
+
+Put $a=\log\sqrt2$ and $u=\log(1+\sqrt2)$. Comparison with
+probabilities proportional to $1,\sqrt2-1$ gives
+$\binent(q)\le a+uq$. Also $(2/5)u>a$ and $(322/125)a>u$.
+The first follows from $3>2\sqrt2$. For the second use
+$\sqrt2<283/200$ and $(483/200)^{125}<2^{161}$.
+Since $\binent(q)\le2a$, we obtain
+\[
+     \binent(q)\le a+u\min(q,2/5)\le a(1+C(q)).
+\]
+Apply Lemma~\ref{ledger}.
+\end{proof}
+
+\subsection{Four or five leaves below the chain}
+For $m=4$ or $5$ divide the weight equally within the bottom
+subtree, again assigning zero to leaves. With root weight $c$
+this contributes $rcq$ to $C(q)$, where $r=2$ for the split
+$2+2$ and $r=9/4$ for the split $2+3$. Along the chain put
+\[
+         c_0=1,\qquad c_{i+1}=c_i/2+c_i^2/4
+                         \quad(0\le i<t)
+\]
+so the bottom subtree starts with $c_t$. The thresholds
+$1-c_{i+1}/c_i$ increase with $i$. In the sum of the minima
+in~\eqref{cost} the saturated terms thus form an initial segment.
+Summing those terms by telescoping yields
+\begin{equation}\label{envelope}
+ C(q)=\min_{0\le i\le t}\big(1-c_i+S_iq\big),\qquad
+ S_i=\sum_{j=i}^{t-1} c_j+r c_t .
+\end{equation}
+
+\begin{lemma}\label{chain}
+With $x=x_J$ and $J=t+m$, one has
+\begin{equation}\label{target}
+                   x^{2-c_i}\ge1+x^{-S_i}\qquad(0\le i\le t).
+\end{equation}
+All inequalities are strict except when $m=4$ and $t=0$.
+\end{lemma}
+\begin{proof}
+For later use the recurrence gives
+\begin{equation}\label{sum}
+       S_i=2c_i+\frac12\sum_{j=i}^{t-1} c_j^2+(r-2)c_t .
+\end{equation}
+Put $y=\sqrt2$. For $0<c\le1$ let
+\[
+       G(c)=\frac{-\log_y(y^{2-c}-1)-2c}{c^2}.
+\]
+This is increasing. In fact with $v=c\log y$, the numerator
+times $\log y$ is $-\log(2-e^v)-v$. Expanding
+$-\log(1-(e^v-1))$ gives nonnegative coefficients from degree
+two onwards after cancellation of $v$, with convergence for
+$0\le v\le\log y$. We use
+\begin{equation}\label{constants}
+                G(3/4)<0.48,\qquad G(1)<0.55 .
+\end{equation}
+For an exact check, the first two rows of Table~\ref{rational}
+give $y^{2-c}>1+y^{-(2c+bc^2)}$ with the respective values of
+$(c,b)$. If $S_i\ge2c_i+c_i^2G(c_i)$ then~\eqref{target}
+holds strictly by $x>y$ and monotonicity in $x$.
+
+\begin{table}[htbp]
+\centering
+\caption{Rational witnesses for $z^u>W>1+z^{-v}$. Each row
+can be checked by raising the two inequalities
+$z^u>W$ and $(W-1)z^v>1$ to the respective denominators.}
+\label{rational}
+\begin{tabular}{lrrrr}
+\toprule
+Use&$z$&$u$&$v$&$W$\\\midrule
+$G(3/4)$ & $2$&$5/8$&$177/200$&$37/24$\\
+$G(1)$   & $2$&$1/2$&$51/40$&$41/29$\\
+$m=5,\ t=1,\ i=t$&$357/250$&$5/4$&$27/16$&$14/9$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Indices before the last.}
+For $1\le i<t$ use $c_i\le c_1=3/4$ and the term $c_i^2/2$
+in~\eqref{sum}. For $i=0$ and $t\ge2$ the first two squared
+terms give $(1+(3/4)^2)/2>0.55$. For $t=1$ and $i=0$,
+$S_0\ge5/2$ and $x\ge x_6>1.428$. Indeed $x_J$ decreases in
+$J$ by~\eqref{root}, and direct substitution gives
+\[
+        x_6>1.428,\qquad 1.441<x_5<1.442 .
+\]
+The inequality $1.428^5(0.428)^2>1$ proves the claim at this index.
+
+\emph{Last index for five leaves.}
+If $t\ge2$ then $c_t\le c_2=33/64$, so $(1/4)/c_t>0.48$.
+Use $S_t=(9/4)c_t$ and~\eqref{constants}. For $t=0$ use
+$1.441^9(0.441)^4>1$. For $t=1$ use the last row of
+Table~\ref{rational}.
+
+\emph{Last index for four leaves.}
+Now $J=t+4$ and $S_t=2c_t$. Multiplying~\eqref{target}
+by $x^{c_t}$ reduces it to
+\[
+            x^{-2t-5}=x^2-2\ge
+             x^{c_t}+x^{-c_t}-2=4\sinh^2(c_t\log x/2).
+\]
+Convexity of $\sinh$ on the positive half-line bounds the right
+side by $c_t^2(x-1)^2/x$. It suffices that
+\begin{equation}\label{last}
+                         c_t x^{t+2}(x-1)\le1 .
+\end{equation}
+For $t=0$ this is equality because
+\[
+ z^7-2z^5-1=(z+1)(z^3-z+1)(z^3-z^2-1)
+\]
+and hence $x_4^2(x_4-1)=1$. For $t=1$ use
+$(3/4)1.442^3(0.442)<1$. Thereafter $x_{t+4}$ decreases
+and $c_{t+1}/c_t\le11/16$, with $(11/16)1.442<1$.
+Thus the left side of~\eqref{last} decreases strictly from
+$t=1$ onwards. All terminating decimals here are exact rationals.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{uniform}]
+For $m=4,5$ use
+\[
+ \binent(q)-qS_i\log x\le\log(1+x^{-S_i})\le(2-c_i)\log x ,
+\]
+where the first inequality follows by comparison with probabilities
+proportional to $1,x^{-S_i}$. Minimize over $i$ and use
+\eqref{envelope} and Lemma~\ref{ledger}. For $J\ge5$ the bound
+on the maximum in~\eqref{bound} is strictly below $\log x_J$
+by compactness and Lemma~\ref{chain}. The case $m\ge6$ follows
+from Lemma~\ref{six}. Section~\ref{digits} handles combs and any
+vertex with three children.
+\end{proof}
+\FloatBarrier
+
+\section{Dimensions and the structure of equality}\label{finish}
+For a set $D$ of positive distances as above let $\Sigma(D)$ be
+the subset of $\Sigma$ whose positions carrying ones avoid $D$.
+The digit metric gives
+\begin{equation}\label{shift}
+                  \HH\Sigma(D)=h_D(1)/\log3 .
+\end{equation}
+Indeed, there are $I_D(n)$ permitted prefixes, each extendible
+by zeros. For a lower bound concatenate arbitrary permitted blocks
+of length $n$, separated by $R$ zeros. Under the uniform
+independent distribution on blocks, every prefix of length $l$
+has mass at most $I_D(n)^{-\lfloor l/(n+R)\rfloor}$. This gives
+dimension at least $\log I_D(n)/((n+R)\log3)$ by the mass
+distribution principle. Let $n$ tend to infinity.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First fix a tuple in~\eqref{vj}. In a cylinder of length $n$
+write the input as $b+3^n X$ with $0\le b<3^n$.
+After reading the fixed digits, the remaining outputs have the
+form $M_iX+\lfloor M_i b/3^n\rfloor$. By Theorem~\ref{uniform},
+the cylinder meets at most $2^R x_J^L$ subcylinders at depth
+$n+L$. The bound is uniform over all cylinders and depths.
+Since balls are cylinders and radii can be rounded to powers of
+three within a factor three, this gives the Assouad upper bound
+$\logt x_J$. It also bounds the Hausdorff and packing dimensions.
+Use countable stability of the latter two in~\eqref{vj}.
+
+For any finite $D$, simultaneous multiplication by $1$ and
+$1+3^d$ for $d\in D$ gives exactly $\Sigma(D)$. The sum of the
+two digit strings has no carry, and an overlap gives the forbidden
+digit $2$. Taking the first $J-1$ odd distances gives equality by
+\eqref{max} and~\eqref{shift}. This also proves attainment of
+the Assouad maximum.
+
+Finally $x_J^2-2=x_J^{3-2J}\le2^{3/2-J}$, so
+$x_J=\sqrt2+O(2^{-J})$ and $x_J^{3-2J}\sim2^{3/2-J}$.
+Expanding $\log(x_J/\sqrt2)=\tfrac12\log(1+(x_J^2-2)/2)$
+gives~\eqref{excess}.
+\end{proof}
+
+\begin{corollary}\label{necessary}
+If $J\ge5$ and a tuple in~\eqref{vj} has Assouad dimension
+$\logt x_J$, its multiplier tree is a comb and
+\[
+       \{v_3(M_i-M_l):i<l\}=a\{1,3,\ldots,2J-3\}
+\]
+for a positive integer $a$. At fixed $J$ tuples failing either
+condition have dimensions bounded away from $\logt x_J$ uniformly.
+\end{corollary}
+\begin{proof}
+The estimates for non-combs in Sections~\ref{digits}
+and~\ref{entropy} are strict in the exponential rate for $J\ge5$.
+There are only finitely many rooted tree shapes for fixed $J$,
+and those estimates are independent of depths apart from a
+constant prefactor. For a comb use Lemma~\ref{coding} and the
+strict upper gap after~\eqref{ratio} in the proof of
+\eqref{max}, applied also inside each cylinder. The prefactors
+may depend on the tuple, which does not affect its dimension.
+\end{proof}
+
+The corollary gives necessary conditions only. An odd progression
+of depths is realizable by replacing $d$ by $ad$ in~\eqref{odd}.
+At $J=4$ the balanced tree for $1,4,10,13$ attains the same
+dimension as the comb in~\eqref{odd}, by the complete binary
+example with $h=2$. In contrast, among numbers $1+3^d$ with
+$d\ge1$ the only power of two is four. Indeed such a power must
+be $4^v$, and $(2^v-1)(2^v+1)=3^d$ has coprime odd factors,
+so the smaller equals one. The extremal construction therefore
+does not determine the corresponding levels restricted to powers
+of two. The Erd\H{o}s problem on powers of two omitting the
+ternary digit $2$ remains open.
+
+\begin{remark}[An integer witness]\label{witness}
+For a lower bound in a fixed intersection suppose $A$ is a
+positive integer and all $M_iA$ have only digits $0,1$. Take $D$
+to be the union, over these products, of the positive differences
+between positions of ones within each product. Then
+$A\Sigma(D)\subseteq\calC(M_1,\ldots,M_J)$ since shifted copies
+within each row have disjoint supports. Multiplication by $A$ is
+a similarity. For $D\ne\varnothing$ this gives
+\[
+       \HH\calC(M_1,\ldots,M_J)\ge
+                     (1+\eta_D)\logt r_{|D|}(1)
+\]
+by~\eqref{lowerfinite} at $w=1$. If $D$ is empty the construction
+uses all of $\Sigma$.
+\end{remark}
+
+
+\section{Sum-free triplets in prime cyclic groups}\label{triplets}
+We give a second application of the ordered bound. A triplet
+$(A,B,C)$ of subsets of $\F_p$, for $p$ prime, is sum-free if
+$(A+B)\cap C=\varnothing$. Araujo, Balogh and Garcia~\cite{ABG}
+study the count by the minimum of the three sizes. Their
+analysis gives the leading terms for minima two and three,
+including the distinction between progressions and other triples
+for a set of size three. Our argument recovers those leading terms
+and extends the count to every fixed minimum $m\ge4$, with an
+exponentially smaller error. Throughout this section
+$\lambda_m=\lambda_m(1)>2$ solves
+\begin{equation}\label{cycroot}
+                       (\lambda_m-2)^2\lambda_m^{m-1}=1.
+\end{equation}
+
+\begin{theorem}\label{sumfree}
+Fix $m\ge2$. As $p\to\infty$ through primes, the number of ordered
+sum-free triplets in $\F_p$ with $\min(|A|,|B|,|C|)=m$ is
+\begin{equation}\label{tripcount}
+        \frac32 p(p-1)\lambda_m^p
+                   + O_m\big((\lambda_m-\kappa_m)^p\big)
+\end{equation}
+for some $\kappa_m>0$. The same estimate, possibly with smaller
+$\kappa_m$, holds with minimum at least $m$.
+\end{theorem}
+
+\begin{proof}
+Fix $A$ of size $m$. Count pairs $(B,C)$ without a restriction
+on their sizes. These are independent sets in the bipartite graph
+with left side the possible elements of $B$ and right side the
+possible elements of $C$. The neighborhood of $y$ on the right
+is $y-A$. An invertible affine change $A\mapsto uA+v$ preserves
+the count by sending $(B,C)$ to $(uB,uC+v)$.
+
+\emph{Arithmetic progressions.}
+All length-$m$ progressions are affine images of
+$\{0,\ldots,m-1\}$. For this set the right vertex $y$ can be
+chosen independently exactly when the $m$ consecutive left
+bits ending at $y$ vanish. Read the left word cyclically with
+state the length of the trailing zero run capped at $m-1$.
+With source in the row, the transfer matrix $T$ acts by
+\[
+        (Tf)_j=f_0+f_{j+1}\quad (0\le j<m-1),\qquad
+        (Tf)_{m-1}=f_0+2 f_{m-1}.
+\]
+Each left word with positions indexed by $\F_p$ gives a unique
+closed state history, including the all-zero word whose state
+is always $m-1$. The product of weights counts its compatible
+right words. Thus the number of pairs is $\operatorname{tr}(T^p)$.
+The vector $(P_0,\ldots,P_{m-1})$ in the proof of
+Proposition~\ref{bip} with $w=1$ is a positive eigenvector of
+eigenvalue $\lambda_m$ since $P_m=2P_{m-1}$. The matrix is
+primitive by the reset to zero, the successive advances and a
+loop at zero. Therefore for some $\tau_m<\lambda_m$ the trace
+equals $\lambda_m^p+O_m(\tau_m^p)$.
+
+\emph{Other offsets.}
+Every $m$-element subset can be put by an affine change into an
+interval of integer length $o(p)$ uniformly for fixed $m$.
+Translate one element to zero and list the others as
+$a_1,\ldots,a_{m-1}$. Take an integer $N$ tending to infinity
+with $N^{m-1}<p$. Partition $[0,p)^{m-1}$ into $N^{m-1}$ equal
+boxes. Two of the $p$ vectors $(ta_1,\ldots,ta_{m-1})$ reduced
+coordinatewise modulo $p$ lie in the same box. Subtracting gives
+a nonzero multiplier for which all coordinates have representatives
+of absolute value at most $p/N$. Translate again.
+
+After this change represent the offsets $-A$ in an interval
+of span $B'=o(p)$ and translate their minimum to zero. Erase
+the $B'$ right vertices whose translates wrap around the cut
+in $[0,p)$. All complete translates of this integer pattern
+remain. If $A$ was not a progression modulo $p$, its integer
+pattern cannot be a progression either. Proposition~\ref{bip}
+bounds the pair count by
+\[
+               2^{B'}\lambda_m^p(1-\epsilon)^{p-2B'}
+                             \le(\lambda_m-\xi_m)^p
+\]
+for some $\xi_m>0$ and all sufficiently large $p$.
+The key point is that $\epsilon$ depends only on $m$ here.
+For $m=2$ this case is empty.
+
+\emph{Counting the smallest set.}
+For $p>2m$ there are $p(p-1)/2$ progressions of size $m$.
+For the standard interval the only nonzero shifts giving
+overlap $m-1$ are $\pm1$, so every progression has just two
+presentations by an initial element and a nonzero step.
+The three possible positions for the smallest set contribute
+equally by symmetry of $A+B+(-C)$ about the condition of
+avoiding zero. Triplets counted more than once, or with another
+set smaller than $m$, cost $O_m(p^{2m}2^p)$ since two sets have
+size at most $m$. There are at most $p^m$ possible choices of a
+nonprogression. Since $\lambda_m>2$, polynomial factors in all
+these errors are absorbed by reducing the exponential gap.
+This proves~\eqref{tripcount} for minimum exactly $m$.
+
+\emph{Larger minima.}
+The numbers $\lambda_m$ decrease strictly by~\eqref{cycroot}.
+Choose $0<\alpha<1/2$ so small that
+\[
+       e^{\binent(\alpha)}\lambda_{m+1}<\lambda_m,
+             \qquad 2^{1+2\alpha}<\lambda_m .
+\]
+When the smallest size is between $m+1$ and $\alpha p$, sum
+over at most $3e^{p\binent(\alpha)}$ choices of a smallest set
+and its position, by the binomial bound. Retain only $m+1$
+elements of that set to bound the number of pairs by
+$O_m(\lambda_{m+1}^p)$ uniformly, as just proved. For minimum
+at least $\alpha p$ use the upper bound $2^{(1+2\alpha)p}$
+of~\cite[Claim~27, journal version]{ABG}. Both errors have
+the required gap.
+\end{proof}
+
+\paragraph{Reproducibility.}
+All numerical inequalities in the proof reduce to the displayed
+rational comparisons. The
+\href{https://github.com/ppadfoot/3-adic-cantor-levels}{repository}
+and \href{https://ppadfoot.github.io/3-adic-cantor-levels/}{article page}
+provide source files and supplementary checks. Run
+\texttt{python3 -B run\_checks.py} with Python 3.10 or later.
+These tests illustrate the arguments on finite examples. None of
+the proofs requires a numerical spectral approximation.
+
+\paragraph{Disclosure.}
+OpenAI ChatGPT and Codex assisted with mathematical exploration,
+preparation of proofs and text, verification software and
+internal review. This is a preprint. The arguments have not
+been formally verified in a proof assistant.
+
+\begin{thebibliography}{99}
+\bibitem{AL}
+W.~C. Abram and J.~C. Lagarias,
+Intersections of multiplicative translates of $3$-adic Cantor sets,
+\emph{J. Fractal Geom.} \textbf{1} (2014), 349--390.
+\href{https://doi.org/10.4171/JFG/11}{doi:10.4171/JFG/11}.
+
+\bibitem{ABL}
+W.~C. Abram, A. Bolshakov and J.~C. Lagarias,
+Intersections of multiplicative translates of $3$-adic Cantor sets II:
+Two infinite families,
+\emph{Exp. Math.} \textbf{26} (2017), 468--489.
+\href{https://doi.org/10.1080/10586458.2016.1205532}{doi:10.1080/10586458.2016.1205532}.
+\href{https://arxiv.org/abs/1508.05967v2}{arXiv:1508.05967v2}.
+
+\bibitem{ABG}
+I. Araujo, J. Balogh and R.~I. Garcia,
+On the number of sum-free triplets of sets,
+\emph{Electron. J. Combin.} \textbf{28} (2021), no.~4, P4.36.
+\href{https://doi.org/10.37236/10170}{doi:10.37236/10170}.
+
+\bibitem{C}
+G.-S. Cheon, J.-H. Jung, B. Kang, H. Kim, S.-R. Kim,
+S. Kitaev and S.~A. Mojallal,
+Counting independent sets in Riordan graphs,
+\emph{Discrete Math.} \textbf{343} (2020), 112043.
+\href{https://doi.org/10.1016/j.disc.2020.112043}{doi:10.1016/j.disc.2020.112043}.
+
+\bibitem{TI}
+T. Iuzhakov,
+\emph{Zero dimension for the real exceptional set and vanishing
+$3$-adic nesting constants}, preprint, version 4.0.0, 2026.
+\href{https://github.com/ppadfoot/lagarias-zero-dimension/blob/v4.0.0/paper/lagarias_zero_dimension.pdf}{Manuscript},
+\href{https://github.com/ppadfoot/lagarias-zero-dimension/blob/v4.0.0/paper/generalized_exceptional.tex}{source of Section~15}.
+
+\bibitem{K}
+S. Kitaev,
+Independent sets on path-schemes,
+\emph{J. Integer Seq.} \textbf{9} (2006), Article 06.2.2.
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL9/Kitaev/kitaev45.pdf}{Open access PDF}.
+
+\bibitem{SSW}
+L. Song, W. Staton and B. Wei,
+Independence polynomials of $k$-tree related graphs,
+\emph{Discrete Appl. Math.} \textbf{158} (2010), 943--950.
+\href{https://doi.org/10.1016/j.dam.2010.01.002}{doi:10.1016/j.dam.2010.01.002}.
+
+\bibitem{Z}
+Y. Zhao, The number of independent sets in a regular graph,
+\emph{Combin. Probab. Comput.} \textbf{19} (2010), 315--320.
+\href{https://doi.org/10.1017/S0963548309990538}{doi:10.1017/S0963548309990538}.
+\end{thebibliography}
+\noindent\textsc{Timofei Iuzhakov}\quad
+\href{mailto:yuzhakovtimofei@gmail.com}{yuzhakovtimofei@gmail.com}
+\end{document}

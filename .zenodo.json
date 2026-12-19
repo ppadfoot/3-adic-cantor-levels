@@ -1,0 +1,79 @@
+{
+  "title": "Finite levels of the generalized 3-adic exceptional set: exact dimensions and forbidden distances",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Iuzhakov, Timofei"
+    }
+  ],
+  "publication_date": "2026-12-19",
+  "version": "1.0.0",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "description": "<p><a href=\"https://ppadfoot.github.io/3-adic-cantor-levels/\">Article and abstract</a> · <a href=\"https://ppadfoot.github.io/3-adic-cantor-levels/3-adic-cantor-levels.pdf\">PDF</a> · <a href=\"https://github.com/ppadfoot/3-adic-cantor-levels\">GitHub source and checks</a> · <a href=\"https://ppadfoot.github.io/\">Author website</a></p>\n<p>Let V_J consist of 3-adic integers with ternary digits 0 and 1 that admit J distinct positive integer multipliers, including 1, all congruent to 1 modulo 3, whose products again omit the digit 2. For every J ≥ 2 the Hausdorff and packing dimensions are log₃ x_J, where x_J is the unique root above √2 of x² = 2 + x^(3−2J). The excess over the limiting dimension is asymptotic to 2^(−J−1/2) divided by log 3.</p><p>At every positive activity the hard-core pressure for k forbidden distances is largest for the first k odd numbers and smallest for the first k positive integers, up to dilation. We classify equality at both endpoints and prove uniform gaps from the other configurations at fixed k and activity.</p><p>An ordered bound for bipartite graphs also gives the leading asymptotic count of ordered sum-free triplets of subsets of a prime cyclic group for every fixed minimum size m ≥ 2. This recovers the leading terms of Araujo, Balogh and Garcia for m = 2, 3 and extends the count to all fixed m ≥ 4.</p>\n<p>The archive contains the LaTeX source and four supplementary Python checks. OpenAI ChatGPT and Codex assisted with mathematical exploration, writing, software and internal review.</p>\n<p>Найдены точные хаусдорфова и упаковочная размерности каждого конечного уровня обобщённого 3-адического исключительного множества. Для графов на целых числах с заданным числом запрещённых расстояний определены оба экстремальных темпа роста и все случаи равенства. Получена асимптотика числа троек множеств без решений уравнения a + b = c по простому модулю при фиксированном размере наименьшего множества.</p>",
+  "keywords": [
+    "3-adic Cantor set",
+    "generalized exceptional set",
+    "generalized nesting constant",
+    "Abram and Lagarias",
+    "Hausdorff dimension",
+    "packing dimension",
+    "integer distance graphs",
+    "forbidden distances",
+    "hard-core model",
+    "independent sets",
+    "sum-free triplets"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/ppadfoot/3-adic-cantor-levels",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://ppadfoot.github.io/3-adic-cantor-levels/",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.4171/JFG/11",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1080/10586458.2016.1205532",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.37236/10170",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1017/S0963548309990538",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.dam.2010.01.002",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1016/j.disc.2020.112043",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    }
+  ],
+  "doi": "10.5281/zenodo.25431831"
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="204" viewBox="0 0 460 204" role="img"><title>Dimension of the finite levels from J = 2 to 11</title><rect width="460" height="204" fill="#edf3ee"/>
+<g font-family="Georgia,serif" font-size="14" fill="#16374c">
+<path d="M55 35.94999999999999H433" stroke="#b8cbc4"/><text x="44" y="39.94999999999999" text-anchor="end">0.44</text>
+<path d="M55 75.34999999999998H433" stroke="#b8cbc4"/><text x="44" y="79.34999999999998" text-anchor="end">0.40</text>
+<path d="M55 114.75000000000001H433" stroke="#b8cbc4"/><text x="44" y="118.75000000000001" text-anchor="end">0.36</text>
+<path d="M55 158.6170963660572H433" stroke="#b8cbc4"/><text x="44" y="162.6170963660572" text-anchor="end">0.315</text>
+<text x="55" y="183" text-anchor="middle">2</text>
+<text x="97" y="183" text-anchor="middle">3</text>
+<text x="139" y="183" text-anchor="middle">4</text>
+<text x="181" y="183" text-anchor="middle">5</text>
+<text x="223" y="183" text-anchor="middle">6</text>
+<text x="265" y="183" text-anchor="middle">7</text>
+<text x="307" y="183" text-anchor="middle">8</text>
+<text x="349" y="183" text-anchor="middle">9</text>
+<text x="391" y="183" text-anchor="middle">10</text>
+<text x="433" y="183" text-anchor="middle">11</text>
+<path d="M55 158.6170963660572H435" stroke="#a74726" stroke-dasharray="6,4" stroke-width="2"/><polyline points="55.00,37.90 97.00,98.15 139.00,126.63 181.00,141.60 223.00,149.65 265.00,153.96 307.00,156.23 349.00,157.41 391.00,158.01 433.00,158.31" stroke="#08625b" fill="none" stroke-width="2.1"/>
+<circle cx="55" cy="37.90238870634674" r="3.9" fill="#08625b" stroke="#fff" stroke-width="1"/>
+<circle cx="97" cy="98.15212560949983" r="3.9" fill="#08625b" stroke="#fff" stroke-width="1"/>
+<circle cx="139" cy="126.63454575281109" r="3.9" fill="#08625b" stroke="#fff" stroke-width="1"/>
+<circle cx="181" cy="141.59753791759627" r="3.9" fill="#08625b" stroke="#fff" stroke-width="1"/>
+<circle cx="223" cy="149.653710542687" r="3.9" fill="#08625b" stroke="#fff" stroke-width="1"/>
+<circle cx="265" cy="153.96323322871694" r="3.9" fill="#08625b" stroke="#fff" stroke-width="1"/>
+<circle cx="307" cy="156.23117370893422" r="3.9" fill="#08625b" stroke="#fff" stroke-width="1"/>
+<circle cx="349" cy="157.40533991469255" r="3.9" fill="#08625b" stroke="#fff" stroke-width="1"/>
+<circle cx="391" cy="158.00552865063963" r="3.9" fill="#08625b" stroke="#fff" stroke-width="1"/>
+<circle cx="433" cy="158.30965070710855" r="3.9" fill="#08625b" stroke="#fff" stroke-width="1"/>
+<text x="230" y="46" font-size="16" fill="#08625b">Dimension of the Jth level</text><text x="230" y="72" font-size="15" fill="#a74726">Limit   0.3154648768…</text><text x="449" y="183" font-style="italic">J</text></g></svg>

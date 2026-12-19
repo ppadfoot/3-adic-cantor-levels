@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: Please cite this preprint using the preferred citation below.
+title: 'Finite levels of the generalized 3-adic exceptional set: exact dimensions and forbidden distances'
+authors:
+- family-names: Iuzhakov
+  given-names: Timofei
+version: 1.0.0
+date-released: '2026-12-19'
+url: https://ppadfoot.github.io/3-adic-cantor-levels/
+keywords:
+- 3-adic Cantor set
+- generalized exceptional set
+- generalized nesting constant
+- Abram and Lagarias
+- Hausdorff dimension
+- packing dimension
+- integer distance graphs
+- forbidden distances
+- hard-core model
+- independent sets
+- sum-free triplets
+license: CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  authors:
+  - family-names: Iuzhakov
+    given-names: Timofei
+  title: 'Finite levels of the generalized 3-adic exceptional set: exact dimensions and forbidden distances'
+  version: 1.0.0
+  year: 2026
+  url: https://ppadfoot.github.io/3-adic-cantor-levels/
+  notes: Preprint, version 1.0.0, dated 19 December 2026.
+  doi: 10.5281/zenodo.25431831
+doi: 10.5281/zenodo.25431831
